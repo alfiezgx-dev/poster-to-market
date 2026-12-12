@@ -1,4 +1,15 @@
 interface:
-  display_name: "Poster to Market"
-  short_description: "Localise Chinese product posters and animate the proof"
-  default_prompt: "Use $poster-to-market to turn this Chinese product poster into a UK English campaign and a short motion poster while keeping the product and brand intact."
+  display_name: Poster to Market
+  short_description: Direct English campaigns around the product and its use
+  default_prompt: Use $poster-to-market to turn this Chinese product poster into a
+    UK English campaign and a short motion poster while keeping the product and brand
+    intact.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

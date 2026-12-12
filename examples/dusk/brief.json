@@ -1,0 +1,145 @@
+{
+  "master": "dusklet-concept-02",
+  "market": "UK",
+  "audience": "People who like coffee after dinner",
+  "source_zh": "DUSKLET。脱因咖啡。晚饭之后还想喝一杯？晚间慢享一杯脱因咖啡。选购脱因咖啡。",
+  "facts": [
+    {
+      "id": "brand",
+      "source": "DUSKLET",
+      "allowed": [],
+      "required": []
+    },
+    {
+      "id": "category",
+      "source": "脱因咖啡",
+      "allowed": [],
+      "required": [
+        "decaf"
+      ]
+    },
+    {
+      "id": "story",
+      "source": "晚饭之后还想喝一杯？晚间慢享一杯脱因咖啡。",
+      "allowed": [],
+      "required": []
+    },
+    {
+      "id": "invite",
+      "source": "选购脱因咖啡",
+      "allowed": [],
+      "required": []
+    }
+  ],
+  "ban": [
+    "guaranteed",
+    "zero caffeine",
+    "instant approval",
+    "automatic approval"
+  ],
+  "copy": [
+    {
+      "id": "brand",
+      "master": "dusklet-concept-02",
+      "en": "DUSKLET",
+      "facts": [
+        "brand"
+      ]
+    },
+    {
+      "id": "kicker",
+      "master": "dusklet-concept-02",
+      "en": "DECAF AFTER DARK",
+      "facts": [
+        "story",
+        "category"
+      ]
+    },
+    {
+      "id": "title",
+      "master": "dusklet-concept-02",
+      "en": "Stay for",
+      "facts": [
+        "story"
+      ]
+    },
+    {
+      "id": "line",
+      "master": "dusklet-concept-02",
+      "en": "coffee.",
+      "facts": [
+        "story"
+      ]
+    },
+    {
+      "id": "open",
+      "master": "dusklet-concept-02",
+      "en": "Dinner’s",
+      "facts": [
+        "story"
+      ]
+    },
+    {
+      "id": "reply",
+      "master": "dusklet-concept-02",
+      "en": "over.",
+      "facts": [
+        "story"
+      ]
+    },
+    {
+      "id": "cta",
+      "master": "dusklet-concept-02",
+      "en": "Shop decaf",
+      "facts": [
+        "invite"
+      ]
+    }
+  ],
+  "art": {
+    "mode": "editorial",
+    "hero": "hero.png",
+    "opener": "cup.png",
+    "logo": "logo.png",
+    "ink": "#FFF1C9",
+    "accent": "#FFB851",
+    "end": "#FFDC99",
+    "atmosphere": "mist.png",
+    "source": [
+      329,
+      960
+    ],
+    "rise": 375,
+    "origin": [
+      524,
+      610
+    ],
+    "stars": [
+      [
+        188,
+        348,
+        16
+      ],
+      [
+        852,
+        197,
+        25
+      ],
+      [
+        938,
+        390,
+        12
+      ],
+      [
+        891,
+        167,
+        6
+      ],
+      [
+        782,
+        828,
+        9
+      ]
+    ]
+  }
+}

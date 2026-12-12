@@ -1,0 +1,6 @@
+site/artwork.js linguist-generated=true -diff
+site/fonts/*.ttf binary
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.gif binary

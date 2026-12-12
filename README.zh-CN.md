@@ -1,61 +1,73 @@
 # Poster to Market · 出海海报与动态设计
 
-[English](README.md) · [完整工作流程](skills/poster-to-market/SKILL.md) · [制作指南](skills/poster-to-market/references/renderer.md)
+[English](README.md) · [下载完整项目](https://github.com/alfiezgx-dev/poster-to-market/archive/refs/heads/main.zip) · [查看 Skill](skills/poster-to-market/SKILL.md) · [制作指南](PRODUCTION.md)
 
-**遮住标题，观众还能看出产品帮了什么忙吗？**
-
-把一张中文产品海报做成适合目标市场的英文海报，再让卖点在短视频里发生一次。
+把中文产品简报改写成英文海报和十秒短片。出稿后做个小测试，**遮住标题，观众还能看出产品帮了什么忙吗？**
 
 <p align="center">
-  <img src="examples/source-zh.jpg" width="35%" alt="中文海报，买面包，骑车去。">
-  <img src="examples/poster-en.jpg" width="35%" alt="英国市场英文海报，The bakery run, by bike.">
-  <img src="examples/bakery.gif" width="24.6%" alt="面包袋落入车筐，镜头拉开，露出整车与试骑邀请。">
+  <a href="examples/dusk/film.mp4"><img width="48%" alt="Dusklet 暮色里的晚餐后咖啡" src="examples/dusk/poster.jpg"></a>
+  <a href="examples/flow/film.mp4"><img width="48%" alt="Flowkin 审批进度和下一位签字人" src="examples/flow/poster.jpg"></a>
 </p>
 
-中文写「买面包，骑车去。」英文用 **The bakery run, by bike.** 让英国读者先想起一次熟悉的短途出门。前筐能做什么，交给画面。先看面包袋落到筐沿后面，再拉开镜头，看清整辆车。
+<p align="center"><a href="examples/dusk/film.mp4">看咖啡短片，含配乐</a> · <a href="examples/flow/film.mp4">看审批软件短片，含配乐</a></p>
 
-示例品牌 LOOPWICK 为虚构品牌。矢量插画、动态场景与十秒配乐均为本项目制作。页面上的 GIF 静音，按下方命令可以生成带音乐、纸袋声和收尾音效的 MP4。
+**无需安装即可试改。** [下载 ZIP](https://github.com/alfiezgx-dev/poster-to-market/archive/refs/heads/main.zip)，完整解压，在电脑浏览器打开 `site/index.html`。任选一张海报，点标题改写英文，或按 **Hide headline** 暂时拿掉标题。可导出 PNG 和文字可编辑的 SVG。修改只保留在当前标签页，刷新或关闭前记得导出。编辑器为预览功能，只处理这两款示例，导出后请复核字体与换行，不会上传你的输入。
 
-## 拿一张真实海报试试
+## 从两句中文出发
 
-上传核准的中文母版、产品原图和官方标志，直接提出需求。
+| 中文简报 | 英文主标题 | 画面承担的工作 |
+| --- | --- | --- |
+| 晚饭之后还想喝一杯？ | **Stay for coffee.** | 把卖点写成朋友之间的挽留。镜头从杯口切到暮色餐桌，包装正面交代脱因咖啡。 |
+| 查看下一步轮到谁签字。 | **Who signs next?** | 前两步打勾，最后一张单据显示待签人的名字和沙漏，避免把待处理画成已完成。 |
 
-> 用 $poster-to-market 把这张海报改给英国通勤人群。保持产品和标志原样，选一个日常场景，做一张 4:5 英文海报和一条 10 秒竖屏动态海报。保留所有参数的适用条件，交付可编辑文件、成品和仍需确认的地方。
+Skill 负责引导智能体判断受众、改写英文、选择视觉方向和验收成品。渲染脚本使用已经核对的文案与准备好的素材。[咖啡简报](examples/dusk/brief.json)和[软件简报](examples/flow/brief.json)保留了英文与来源的对应关系。示例品牌与审批记录均为虚构，咖啡场景由 AI 生成。
 
-| 你想做什么 | 具体处理 |
-| --- | --- |
-| 只改中文或乱码 | 锁住编辑区域之外的构图、人物、光影和产品，检查小字、界面和旧标志残影 |
-| 给几款产品做同系列海报 | 比较实际字高、基线、标签内边距、主体比例和光学对齐 |
-| 从静态做成动态 | 逐镜安排画面、动作与镜头、字幕、音乐，复核动作中途的遮挡和文字碰撞 |
-| 从成片反推平面 | 以指定终版视频为母版，找到能说明卖点的瞬间，重排高清文字，避免旧稿内容回流 |
+## 换成你的项目
 
-## 安装和运行
-
-可以通过 skills CLI 安装，也可以将[完整技能目录](skills/poster-to-market)复制到兼容智能体的技能目录。
+在支持该格式的智能体中安装 Skill，或者把[整个技能目录](skills/poster-to-market/)复制到智能体的技能目录。随后附上中文终稿、产品原图和正式标志。
 
 ```sh
 npx skills add alfiezgx-dev/poster-to-market --skill poster-to-market
 ```
 
-在项目根目录运行以下命令。Python 3.9 及以上版本即可检查文案并生成示例 SVG，无需 API 密钥。
+> 用 $poster-to-market 把这张中文产品海报改给英国消费者。选择一个画面能证明的卖点，保留产品结构、标志、数值和所有适用条件。交付一张 4:5 英文海报、一条十秒动态广告、可编辑文字以及仍需核实的事项。
+
+只换文字时，指出不能动的区域。允许重新设计时，告诉智能体谁会看到这张海报、你希望对方做什么。[创意判断指南](skills/poster-to-market/references/art-direction.md)也覆盖产品原理、材质、对比和活动信息等场景。
+
+## 从原始素材复现
+
+准备 Python、Pillow、Fontconfig 和支持 librsvg 的 FFmpeg 后，在项目根目录运行以下命令。示例会加载项目自带字体，无需 API 密钥。
 
 ```sh
-S=skills/poster-to-market
-python3 -B "$S/scripts/review.py" "$S/assets/bakery.json"
-python3 -B "$S/scripts/poster.py" --out bakery-art --svg-only
+python3 demo.py --check
+python3 demo.py dusk --out build/coffee
+python3 demo.py flow --out build/approval
 ```
 
-若要同时导出高清 PNG 和带声音的 MP4，需要支持 librsvg、libx264 和 AAC 的 FFmpeg。建议安装 Liberation Sans Bold、Liberation Serif Italic 和 Noto Sans CJK SC 字体。每次使用新的输出目录。
+给渲染命令加上 `--video` 可重新生成动态特效和原创配乐。加 `--lite` 可快速制作静音版，保留文字和场景动画，背景特效使用单帧。每次指定新的输出目录。完整依赖与自有素材的使用方式见[制作指南](PRODUCTION.md)。
+
+## 一个值得拦下的错误
+
+[参数示例](skills/poster-to-market/assets/fleet.json)里，所有挂钩**合计承重 3 kg**。把英文写成 “3 kg per hook” 会改变产品承诺。校对程序能根据该示例的规则指出限定词缺失和错误措辞，还能检查续航数字是否保留测试条件。
 
 ```sh
-python3 -B "$S/scripts/poster.py" --out bakery-film --video
-python3 -B -m unittest discover -s tests
+python3 skills/poster-to-market/scripts/review.py skills/poster-to-market/assets/fleet.json
 ```
 
-## 最容易写错的一个字
+检查结果取决于录入的已核准事实。原始参数、图片里的文字、译文含义和素材授权仍需人工复核。
 
-把[车队参数示例](skills/poster-to-market/assets/fleet.json)复制到私人工作目录，将「合计承重 3 kg」改成「每个挂钩 3 kg」，再对副本运行检查。缺失的限定语和多出来的承诺都会触发提示。也可以试着删掉续航数字对应的双电池测试条件。
+<details>
+<summary>展开查看最初的单车案例，从中文原稿到英文和动效</summary>
+<p align="center">
+<img width="35%" src="examples/source-zh.jpg" alt="买面包，骑车去">
+<img width="35%" src="examples/poster-en.jpg" alt="The bakery run, by bike.">
+<img width="24.6%" src="examples/bakery.gif" alt="面包袋落到前筐边缘之后">
+</p>
 
-检查程序依据你填写的已核准事实核对文字，不能自行判断真实参数、译文语义和素材授权。通用渲染器支持已准备好的产品图、标志和英文文案，提供一种可编辑版式。复杂的原图修复、真实产品动作和多品牌排版仍需相应的源文件和制作工具。
+[复现原版插画与竖屏动画](skills/poster-to-market/references/renderer.md)
 
-[英文文案与事实核对](skills/poster-to-market/references/localisation.md) · [美术与动效验收](skills/poster-to-market/references/visual-motion.md) · [换成自己的产品图](skills/poster-to-market/references/renderer.md)
+</details>
+
+## 反馈真实难题
+
+如果在其他行业遇到标题溢出、限定条件丢失、构图不适用等问题，欢迎在 [Issues](https://github.com/alfiezgx-dev/poster-to-market/issues) 留下虚构或脱敏的原文、目标受众与预期结果。请勿公开客户文件、个人记录或尚未发布的商业素材。

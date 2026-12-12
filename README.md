@@ -1,65 +1,73 @@
 # Poster to Market
 
-[中文说明](README.zh-CN.md) · [Agent instructions](skills/poster-to-market/SKILL.md) · [Production guide](skills/poster-to-market/references/renderer.md)
+[中文说明](README.zh-CN.md) · [Download the project](https://github.com/alfiezgx-dev/poster-to-market/archive/refs/heads/main.zip) · [Agent skill](skills/poster-to-market/SKILL.md) · [Production notes](PRODUCTION.md)
 
-**Cover the headline. Can you still see why the product matters?**
-
-A skill for turning Chinese product creative into natural English posters and short motion ads. It connects the words, the visual evidence and the moment a feature becomes visible.
+Turn a Chinese product brief into an English poster and a ten-second film. **Hide the headline. Can you still see why the product matters?**
 
 <p align="center">
-  <img src="examples/source-zh.jpg" width="35%" alt="Chinese poster for a fictional orange city bike with a bag of bread inside its front basket">
-  <img src="examples/poster-en.jpg" width="35%" alt="English adaptation with the line The bakery run, by bike.">
-  <img src="examples/bakery.gif" width="24.6%" alt="Motion poster. Bread settles into the basket and the camera pulls back to reveal the bike.">
+  <a href="examples/dusk/film.mp4"><img width="48%" alt="Dusklet. Stay for coffee. A cup and a bag of decaf at blue hour." src="examples/dusk/poster.jpg"></a>
+  <a href="examples/flow/film.mp4"><img width="48%" alt="Flowkin. Who signs next? Two completed steps and a pending signature." src="examples/flow/poster.jpg"></a>
 </p>
 
-**买面包，骑车去。** becomes **The bakery run, by bike.** The line gives the rider a reason to go. The paper bag disappearing behind the basket rim shows how the bread gets home.
+<p align="center"><a href="examples/dusk/film.mp4">Watch Dusklet with sound</a> · <a href="examples/flow/film.mp4">Watch Flowkin with sound</a></p>
 
-LOOPWICK is fictional. The example uses original vector artwork and a ten-second stereo score. The preview GIF is silent. Render the MP4 below to hear the paper rustle and the end-card cue.
+**Try it without installing anything.** [Download the ZIP](https://github.com/alfiezgx-dev/poster-to-market/archive/refs/heads/main.zip), extract it and open `site/index.html` in a desktop browser. Edit either headline, switch designs, or turn off the words and test the picture. Save a PNG or an editable SVG before closing the tab. The editor is a preview for these two designs. Check the downloaded type before use. It does not send your edits anywhere.
 
-## Give it a real brief
+## Two briefs, two decisions
 
-Attach an approved Chinese poster, the product master and the original mark. Try this with a skills-compatible agent.
+| Chinese brief | English line | What carries the idea |
+| --- | --- | --- |
+| 晚饭之后还想喝一杯？ | **Stay for coffee.** | The cup becomes a window onto the evening. The bag supplies the word “decaf”. |
+| 查看下一步轮到谁签字。 | **Who signs next?** | The first two slips get ticks. The next signer gets an hourglass. Nothing suggests they have already signed. |
 
-> Use $poster-to-market to adapt this poster for UK commuters. Keep the product and logo unchanged. Show one everyday use in a 4:5 still and a ten-second vertical cut. Preserve every limit and qualifier. Give me the editable artwork, final files and a short list of anything you could not verify.
+The agent skill helps choose a concept, adapt the language and check the final export. The local scripts render approved copy and prepared media. The [coffee brief](examples/dusk/brief.json) and [approval brief](examples/flow/brief.json) show exactly where each claim came from. All example brands and records are fictional. The coffee photography was generated with AI for this concept.
 
-| When the brief says… | What the skill does |
-| --- | --- |
-| “Just replace the Chinese.” | Locks the rest of the design, flags ambiguous UI and inspects the exported repair. |
-| “Make this a family of five.” | Compares actual cap heights, baselines, clear space and product scale across models. |
-| “Make it move.” | Times the action, camera, legible type and continuous score against one clock. |
-| “Use the final video.” | Selects proof from the approved cut and rebuilds the still without reviving old copy. |
+## Use your own brief
 
-## Install
-
-With the skills CLI, run
+Attach the approved Chinese master, original mark and product assets to a compatible agent. Install with the skills CLI or copy the complete [skill folder](skills/poster-to-market/) into your agent's skills directory.
 
 ```sh
 npx skills add alfiezgx-dev/poster-to-market --skill poster-to-market
 ```
 
-Alternatively, copy the complete [poster-to-market folder](skills/poster-to-market) into your agent's skills directory. The instructions and references work independently of the optional renderer.
+> Use $poster-to-market to adapt this Chinese launch poster for UK buyers. Pick one benefit a viewer can see. Keep the product geometry, logo and all conditions intact. Deliver a 4:5 poster and a ten-second film, with editable type and a note on any unverified claims.
 
-## Reproduce the sample locally
+For a text-only repair, specify which elements must stay fixed. For an open brief, tell the agent who should act and why. The [art direction guide](skills/poster-to-market/references/art-direction.md) covers other stories, including mechanisms, comparisons, material details and events.
 
-From a checkout of this repository, use Python 3.9+ for the copy checks and SVGs. No model or API key is needed to reproduce the example.
+## Rebuild a campaign
 
-```sh
-S=skills/poster-to-market
-python3 -B "$S/scripts/review.py" "$S/assets/bakery.json"
-python3 -B "$S/scripts/poster.py" --out bakery-art --svg-only
-```
-
-For PNGs and a 1080 × 1920 MP4 with sound, use FFmpeg with librsvg, libx264 and AAC. Install Liberation Sans Bold, Liberation Serif Italic and Noto Sans CJK SC. Use an empty output folder each time.
+With Python, Pillow, Fontconfig and FFmpeg with librsvg installed, run these commands from the project root. The demo uses the fonts included in this repository. It needs no API key.
 
 ```sh
-python3 -B "$S/scripts/poster.py" --out bakery-film --video
-python3 -B -m unittest discover -s tests
+python3 demo.py --check
+python3 demo.py dusk --out build/coffee
+python3 demo.py flow --out build/approval
 ```
 
-## Catch a consequential translation error
+Add `--video` for the moving effects and original music. Use `--lite` for a silent motion proof with static background effects. Use a fresh output folder for each run. See [setup, dependencies and custom media](PRODUCTION.md) for the full build.
 
-Copy [fleet.json](skills/poster-to-market/assets/fleet.json) into a private work folder. The source gives a **combined** limit of 3 kg across all hooks. Try writing “3 kg per hook.” and run the review command against your copy. It flags the missing qualifier and the unsupported wording. Try dropping the test conditions on the range claim, too.
+## A mistake worth catching
 
-The checker compares strings against the facts you supply. A human must still verify the source, translation, artwork and rights. The offline renderer accepts prepared PNG/JPEG assets and edited copy for one layout. It cannot extract text from a flat image or invent missing product footage. Use an appropriate editor for precise repairs.
+The [fleet example](skills/poster-to-market/assets/fleet.json) limits **all hooks together** to 3 kg. “3 kg per hook” changes what the product promises. The review tool flags that wording and the loss of the combined limit. It also checks that test conditions stay with the range figure.
 
-[Copy guide](skills/poster-to-market/references/localisation.md) · [Art direction and motion](skills/poster-to-market/references/visual-motion.md) · [Use your own assets](skills/poster-to-market/references/renderer.md)
+```sh
+python3 skills/poster-to-market/scripts/review.py skills/poster-to-market/assets/fleet.json
+```
+
+The check works from the approved facts you enter. People still need to verify the translation, the source facts, any text embedded in images and the right to use the materials.
+
+<details>
+<summary>See the original bicycle example in Chinese, English and motion</summary>
+<p align="center">
+<img width="35%" src="examples/source-zh.jpg" alt="Chinese bakery run poster">
+<img width="35%" src="examples/poster-en.jpg" alt="The bakery run, by bike.">
+<img width="24.6%" src="examples/bakery.gif" alt="A bag settles behind the rim of the bicycle basket">
+</p>
+
+[How to reproduce the original illustration and vertical film](skills/poster-to-market/references/renderer.md)
+
+</details>
+
+## Share a hard case
+
+If a headline breaks, a critical condition disappears or a layout fails in another industry, [open an issue](https://github.com/alfiezgx-dev/poster-to-market/issues) with a fictionalised source line, the intended audience and the result you expected. Please leave client files, private records and unpublished campaigns out of public issues.

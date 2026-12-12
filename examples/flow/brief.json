@@ -1,0 +1,156 @@
+{
+  "master": "flowkin-concept-02",
+  "market": "UK",
+  "audience": "Finance teams following purchase requests",
+  "source_zh": "Flowkin。采购审批软件。申请还在等审批？查看下一步轮到谁签字。预约演示。虚构演示，采购申请 PR-2048，Alex Li 已提交，Jo Lewis 已核对预算，下一位签字人 Maya Shah，状态待确认。",
+  "facts": [
+    {
+      "id": "brand",
+      "source": "Flowkin",
+      "allowed": [],
+      "required": []
+    },
+    {
+      "id": "category",
+      "source": "采购审批软件",
+      "allowed": [],
+      "required": []
+    },
+    {
+      "id": "story",
+      "source": "申请还在等审批？查看下一步轮到谁签字。",
+      "allowed": [],
+      "required": []
+    },
+    {
+      "id": "invite",
+      "source": "预约演示",
+      "allowed": [],
+      "required": []
+    },
+    {
+      "id": "record",
+      "source": "虚构演示，采购申请 PR-2048，Alex Li 已提交，Jo Lewis 已核对预算，下一位签字人 Maya Shah，状态待确认。",
+      "allowed": [
+        "PR-2048"
+      ],
+      "required": []
+    }
+  ],
+  "ban": [
+    "guaranteed",
+    "zero caffeine",
+    "instant approval",
+    "automatic approval",
+    "signed off",
+    "approved by"
+  ],
+  "copy": [
+    {
+      "id": "brand",
+      "master": "flowkin-concept-02",
+      "en": "Flowkin",
+      "facts": [
+        "brand"
+      ]
+    },
+    {
+      "id": "kicker",
+      "master": "flowkin-concept-02",
+      "en": "Purchase approvals",
+      "facts": [
+        "category"
+      ]
+    },
+    {
+      "id": "title",
+      "master": "flowkin-concept-02",
+      "en": "Who signs",
+      "facts": [
+        "story"
+      ]
+    },
+    {
+      "id": "line",
+      "master": "flowkin-concept-02",
+      "en": "next?",
+      "facts": [
+        "story"
+      ]
+    },
+    {
+      "id": "cta",
+      "master": "flowkin-concept-02",
+      "en": "Book a demo",
+      "facts": [
+        "invite"
+      ]
+    },
+    {
+      "id": "doc",
+      "master": "flowkin-concept-02",
+      "en": "PR-2048",
+      "facts": [
+        "record"
+      ]
+    },
+    {
+      "id": "first",
+      "master": "flowkin-concept-02",
+      "en": "Submitted",
+      "facts": [
+        "record"
+      ]
+    },
+    {
+      "id": "one",
+      "master": "flowkin-concept-02",
+      "en": "Alex Li",
+      "facts": [
+        "record"
+      ]
+    },
+    {
+      "id": "second",
+      "master": "flowkin-concept-02",
+      "en": "Budget checked",
+      "facts": [
+        "record"
+      ]
+    },
+    {
+      "id": "two",
+      "master": "flowkin-concept-02",
+      "en": "Jo Lewis",
+      "facts": [
+        "record"
+      ]
+    },
+    {
+      "id": "pending",
+      "master": "flowkin-concept-02",
+      "en": "Next to sign",
+      "facts": [
+        "record"
+      ]
+    },
+    {
+      "id": "name",
+      "master": "flowkin-concept-02",
+      "en": "Maya Shah",
+      "facts": [
+        "record"
+      ]
+    }
+  ],
+  "art": {
+    "mode": "handoff",
+    "state": "pending",
+    "logo": "logo.png",
+    "paper": "#4832EF",
+    "ink": "#180D40",
+    "accent": "#CBFF77",
+    "base": "#2810A1",
+    "artwork": "wire.png"
+  }
+}

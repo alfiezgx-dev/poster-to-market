@@ -1,6 +1,6 @@
 ---
 name: poster-to-market
-description: "Adapt Chinese product posters for English-speaking markets, design matching campaign visuals, animate product proof, or rebuild a still from an approved video. Use for 海报出海, 海报中译英, 产品海报本地化, 系列海报排版, 静态海报动态化, 视频转海报, overseas launch creative and poster QA. Covers market copy, typography, asset fidelity, art direction, timed motion, music and export checks."
+description: "Adapt Chinese product posters for English-speaking markets, design matching campaign visuals, animate product proof, or rebuild a still from an approved video. Use for 海报出海, 海报中译英, 产品海报本地化, 系列海报排版, 静态海报动态化, 视频转海报, overseas launch creative and poster QA. Covers cross-industry art direction, premium photography, workflow graphics, kinetic type, original sound, brand fidelity and export checks."
 ---
 
 # Poster to Market
@@ -25,7 +25,9 @@ Read [the copy guide](references/localisation.md) for Chinese-to-English work, m
 3. Speak the line aloud. Inspect the actual line breaks. Avoid a noun stack that needs a paragraph to decode. Preserve names, model punctuation, capacities and approval scope. Give one preferred execution. Provide alternatives only when useful.
 4. For claim-heavy work keep a source-to-copy ledger. Run the optional local check in [the production guide](references/renderer.md) if a structured brief is available. Resolve flagged issues, then verify meaning manually.
 
-## 3. Compose and inspect
+## 3. Choose the art direction, compose and inspect
+
+For a concept or redesign, read [the art direction guide](references/art-direction.md). Select the scene by the evidence a viewer needs. Consider two compositions and use the strongest. Keep related product families consistent. For unrelated campaigns, change the image hierarchy, typography and motion according to the story. Do not default to the same centred product, split headline and bottom arrow. For a repair, stay within the approved master.
 
 Read [the visual and motion guide](references/visual-motion.md) for layouts, series, repairs, motion and reverse adaptations.
 
@@ -42,7 +44,8 @@ Keep small type and marks out of generated footage. Composite them once. Check i
 
 ## 5. Produce and hand off
 
-- Use an appropriate editor or image workflow for the actual source. The optional [offline renderer](references/renderer.md) supports an original illustrated example and one simple product layout using supplied PNG/JPEG files. Use it only when the design fits. Never force a repair into its template.
+- Use an appropriate editor or image workflow for the actual source. For prepared photographs or a three-stage decision, see [directed 4:5 production](references/directed-renderer.md). Use the editorial route for a sense of place and the handoff route for two completed steps with a pending decision. Optional layers supply procedural heat, a rendered chrome path or original scores.
+- For an existing cut-out, a simple pack shot or the illustrative bicycle example, see [basic offline production](references/renderer.md). These are optional compositions. If the proof needs another form, build it with the right tools and reuse the independent copy review. Never force a repair into a template.
 - In the skill directory, try `python3 -B scripts/poster.py --out bakery-demo --video` for the worked example. Use a new folder. For editable SVG only, replace `--video` with `--svg-only`.
 - Return only relevant deliverables. For a campaign, provide English copy, editable art and final exports, plus a short account of the master, assumptions, checks performed and unresolved items. If requested, include a shot list, reproducible scene prompts and music cues. Keep production notes out of the public copy.
 - Label unverified mock-ups, silent drafts and missing media honestly. Never claim to have watched, heard, tested or published something without doing so.

@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Poster to Market • Offline editor</title>
+<style>
+:root {
+  --ink:#21211f; --sub:#686860; --edge:#deddd6; --paper:#fdfcf8;
+  --desk:#e9e6df; --orange:#f65728; --muted:#77756d;
+  --mono:'DM Mono',monospace;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:14px/1.45 Inter,Arial,sans-serif }
+body[data-art=flow] { --desk:#e5e6ed }
+button,input { color:inherit; font:inherit }
+button {
+  border:0; padding:0; background:none; display:inline-flex; justify-content:center;
+  gap:8px; align-items:center; cursor:pointer; white-space:nowrap; min-height:36px;
+}
+button:focus-visible,input:focus-visible { outline:3px solid #ec6f4590; outline-offset:3px }
+button:disabled { cursor:default; opacity:.55 }
+button:active:not(:disabled) { transform:translateY(1px) }
+button svg { width:17px; height:17px; flex:none }
+header {
+  position:relative; display:grid; grid-template-columns:1fr auto 1fr;
+  align-items:center; gap:18px; padding:15px clamp(24px,3.2vw,64px);
+  border-bottom:1px solid var(--edge);
+}
+.brand { display:flex; align-items:center; gap:12px; font-size:19px; font-weight:700; letter-spacing:-.9px; white-space:nowrap }
+.brand svg { width:34px; height:36px }
+.switch { display:flex; gap:3px; padding:4px; background:#eeede8; border-radius:10px }
+.switch button { font-size:14px; letter-spacing:-.3px; padding:5px 20px; border-radius:7px; color:#65655e }
+.switch button[aria-pressed=true] { background:white; color:var(--ink); box-shadow:0 1px 4px #35332222; font-weight:700 }
+.switch button:hover { color:var(--ink) }
+.switch svg { width:18px; height:23px; border-radius:2px }
+.offline { justify-self:end; font-size:12px; color:var(--sub); display:flex; align-items:center; gap:8px }
+.offline:before { content:""; width:7px; height:7px; border-radius:50%; background:#67805b }
+main { display:grid; grid-template-columns:minmax(0,1fr) clamp(410px,34vw,560px); min-height:calc(100vh - 75px) }
+.stage {
+  display:grid; grid-template-columns:minmax(0,1fr); place-items:center; background-color:var(--desk);
+  background-image:radial-gradient(circle,#33301f20 .65px,transparent .85px);
+  background-size:16px 16px; padding:38px 44px 26px; min-width:0;
+}
+figure { margin:0; width:min(100%,max(390px,calc((100vh - 195px)*.8)),850px) }
+.print {
+  position:relative; background:var(--paper); aspect-ratio:4/5;
+  box-shadow:0 20px 34px -15px #24201354,0 4px 7px -2px #24201320;
+}
+.print:before,.print:after {
+  content:""; position:absolute; pointer-events:none; inset:-12px;
+  background:linear-gradient(currentColor,currentColor) top left,
+    linear-gradient(currentColor,currentColor) top right,
+    linear-gradient(currentColor,currentColor) bottom left,
+    linear-gradient(currentColor,currentColor) bottom right;
+  background-size:8px 1px; background-repeat:no-repeat; color:#8d8b80;
+}
+.print:after { background-size:1px 8px }
+#poster,#poster>svg { width:100%; height:100%; display:block }
+#poster text[data-edit] { cursor:text }
+#poster text[data-edit]:hover { text-decoration:underline; text-decoration-thickness:1px }
+figcaption { display:flex; justify-content:space-between; align-items:center; margin-top:17px; color:#4d4c45 }
+.size { font:12px var(--mono); letter-spacing:.01em }
+#toggle { font-size:13px; gap:6px }
+#toggle:hover,#reset:hover:not(:disabled) { text-decoration:underline; text-underline-offset:3px }
+#toggle[aria-pressed=false] .slash { display:none }
+aside { border-left:1px solid #0001; display:flex; align-items:center; padding:36px clamp(34px,3.6vw,70px) }
+.controls { width:100%; max-width:420px; margin:auto }
+.eyebrow { font:12px/1.5 var(--mono); letter-spacing:.075em; text-transform:uppercase; color:var(--sub) }
+#category { display:flex; align-items:center; gap:10px }
+#category:before { content:""; width:20px; height:2px; background:var(--orange) }
+h1 { margin:6px 0 20px; font:400 clamp(48px,4.2vw,68px)/1.1 'Bodoni Moda',Georgia,serif; letter-spacing:-.055em }
+[data-art=flow] h1 { font-family:Inter,Arial,sans-serif; font-weight:700; letter-spacing:-.07em }
+.brief { font-size:13px; color:var(--sub); margin:0 }
+#original { margin:5px 0 0; font:16px/1.7 'PingFang SC','Microsoft YaHei',sans-serif }
+.section { display:flex; justify-content:space-between; align-items:center; margin:24px 0 10px; padding-top:16px; border-top:1px solid var(--edge) }
+h2 { font-size:17px; margin:0; letter-spacing:-.6px }
+#reset { font-size:13px; gap:5px; color:var(--sub) }
+#reset svg { width:15px }
+label { display:block; color:var(--sub); font-size:13px; margin-top:14px }
+input {
+  background:#fff; border:1px solid #d8d7cf; border-radius:7px; width:100%;
+  padding:10px 13px; font-size:17px; line-height:1.35; letter-spacing:-.4px;
+  display:block; margin-top:5px; color:var(--ink);
+}
+input:focus { outline:none; border-color:#656359; box-shadow:0 0 0 2px #56513c16 }
+input[aria-invalid=true] { border-color:#ae3a1b }
+#kicker { font:14px/1.65 var(--mono); letter-spacing:.01em }
+.note { color:var(--sub); line-height:1.45; font-size:12px; margin:12px 0 0 }
+.note.warn,#error { color:#a23216 }
+.exports { display:grid; grid-template-columns:1.5fr 1fr; gap:10px; margin-top:28px }
+.exports button { min-height:49px; font-weight:700; border:1px solid var(--ink); border-radius:7px; letter-spacing:-.25px }
+#png { color:white; background:var(--ink) }
+#png:hover:not(:disabled) { background:#48473f }
+#svg:hover:not(:disabled) { background:#efeee8 }
+#error { font-size:13px; margin:12px 0 0 }
+#error:empty { display:none }
+@media(min-width:821px) and (max-height:790px) {
+  header { padding-block:10px }
+  main { min-height:calc(100vh - 65px) }
+  aside { padding-block:22px }
+  h1 { font-size:44px; margin:4px 0 12px }
+  .section { margin:15px 0 6px; padding-top:8px }
+  label { margin-top:9px }
+  .exports { margin-top:18px }
+  .stage { padding-block:26px 15px }
+  figure { width:min(100%,max(365px,calc((100vh - 163px)*.8))) }
+}
+@media(max-width:820px) {
+  header { grid-template-columns:1fr auto; gap:14px; padding:16px max(20px,5vw) 12px }
+  .switch { grid-row:2; grid-column:1/-1; width:min(100%,440px); margin:auto }
+  .switch button { flex:1; padding-inline:6px }
+  .brand { font-size:17px; gap:8px }
+  .brand svg { width:26px; height:28px }
+  .offline { font-size:11px; gap:5px }
+  main { display:block }
+  .stage { padding:29px 30px 9px }
+  figure { width:min(100%,480px,max(240px,50vh)) }
+  figcaption { margin-top:12px }
+  .size { font-size:11px }
+  #toggle { font-size:12px }
+  aside { padding:26px max(22px,6vw) 36px; border:0 }
+  .controls { max-width:480px }
+  h1 { font-size:42px; margin:3px 0 14px }
+  .section { margin-top:16px; padding-top:10px }
+  #kicker { font-size:16px }
+}
+@media(max-width:370px) { .offline { font-size:0; gap:0 } .size { font-size:10px } }
+</style>
+</head>
+<body data-art="dusk">
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" viewBox="0 0 35 36" fill="none">
+      <path d="M0 7 20 1l8 26L8 33Z" fill="#21211f"/>
+      <path d="m13 4 21 4-5 27-21-4Z" fill="#f65728"/>
+      <path d="m20 11 6 9-9 6m-3-8 12 2" stroke="#fffdf7" stroke-width="2.2"/>
+    </svg>Poster to Market
+  </div>
+  <nav class="switch" aria-label="Choose a poster">
+    <button type="button" data-choice="dusk" aria-pressed="true">
+      <svg aria-hidden="true" viewBox="0 0 18 23">
+        <rect width="18" height="23" fill="#342239"/><path d="M0 21 18 14V23H0Z" fill="#ad5730"/>
+        <path d="M8 3Q8 9 13 9Q8 9 8 15Q8 9 3 9Q8 9 8 3" fill="#ffe5a7"/><circle cx="14" cy="5" r="1" fill="#ffae51"/>
+      </svg>Dusklet
+    </button>
+    <button type="button" data-choice="flow" aria-pressed="false">
+      <svg aria-hidden="true" viewBox="0 0 18 23">
+        <rect width="18" height="23" fill="#3922cd"/><path d="m3 6 11-2 1 5-11 2Z" fill="white"/>
+        <path d="m4 10 11-1 .5 5-11 1Z" fill="#cdc7fc"/><rect x="5" y="13" width="11" height="6" rx="1" fill="#cbff77"/>
+      </svg>Flowkin
+    </button>
+  </nav>
+  <span class="offline">Offline preview</span>
+</header>
+<main>
+  <section class="stage" aria-label="Live poster">
+    <figure>
+      <div class="print"><div id="poster" role="img" aria-label="Loading poster"></div></div>
+      <figcaption>
+        <span class="size">1080 × 1350 px</span>
+        <button type="button" id="toggle" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round">
+            <path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="m3 3 18 18"/>
+          </svg><span>Hide headline</span>
+        </button>
+      </figcaption>
+    </figure>
+  </section>
+  <aside aria-label="Edit copy">
+    <div class="controls">
+      <div class="eyebrow" id="category"></div>
+      <h1 id="name">Dusklet</h1>
+      <p class="brief">Original brief · Chinese</p>
+      <p id="original" lang="zh-Hans"></p>
+      <div class="section">
+        <h2>English copy</h2>
+        <button type="button" id="reset" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/>
+          </svg>Reset
+        </button>
+      </div>
+      <label>Top label<input id="kicker" aria-describedby="hint" autocomplete="off" maxlength="80"></label>
+      <label>Headline · line 1<input id="line1" aria-describedby="hint" autocomplete="off" maxlength="80"></label>
+      <label>Headline · line 2<input id="line2" aria-describedby="hint" autocomplete="off" maxlength="80"></label>
+      <div id="hint" class="note" role="status"></div>
+      <div class="exports">
+        <button type="button" id="png" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+          </svg>Save PNG
+        </button>
+        <button type="button" id="svg" disabled>Save SVG</button>
+      </div>
+      <p id="error" role="alert"></p>
+      <noscript>Enable JavaScript to edit the examples offline.</noscript>
+    </div>
+  </aside>
+</main>
+<script src="./artwork.js"></script>
+<script>
+'use strict';
+(() => {
+  const el = id => document.getElementById(id);
+  const inputs = ['kicker','line1','line2'].map(el);
+  const labels = ['Top label','Line 1','Line 2'];
+  const choices = [...document.querySelectorAll('[data-choice]')];
+  // Order in each master SVG: top label, first headline line, second headline line.
+  // Widths are in the 1080-unit viewBox and leave room for each design's other elements.
+  const designs = {
+    dusk: {
+      name:'Dusklet', category:'Decaf coffee  /  UK', brief:'晚饭之后还想喝一杯？晚间慢享一杯脱因咖啡。',
+      order:[2,0,1], widths:[918,730,566], fonts:[0,1,3]
+    },
+    flow: {
+      name:'Flowkin', category:'Approval software  /  UK', brief:'申请还在等审批？查看下一步轮到谁签字。',
+      order:[0,1,2], widths:[675,945,610], fonts:[2,3,4]
+    }
+  };
+  const faces = [
+    ['Bodoni Moda',400,'normal','BodoniModa_400Regular.ttf'],
+    ['Bodoni Moda',400,'italic','BodoniModa_400Regular_Italic.ttf'],
+    ['Inter',400,'normal','Inter_400Regular.ttf'],
+    ['Inter',700,'normal','Inter_700Bold.ttf'],
+    ['DM Mono',400,'normal','DMMono_400Regular.ttf']
+  ];
+  const fontCSS = faces.map(([name,weight,style,file]) => {
+    const url = window.PTM_FONTS?.[file] || './fonts/'+file;
+    return '@font-face{font-family:"'+name+'";font-weight:'+weight+';font-style:'+style+
+           ';src:url("'+url+'") format("truetype");}';
+  });
+  const style = document.createElement('style');
+  style.textContent = fontCSS.join('\n');
+  document.head.append(style);
+
+  let current, svg, fields, ready=false, exporting=false, invalid=false;
+
+  function buttons() {
+    el('svg').disabled = el('png').disabled = !ready || invalid || exporting;
+    el('reset').disabled = !current.hidden && inputs.every((input,i) => input.value === current.original[i]);
+  }
+
+  function refresh() {
+    const oversized = [], fitted = [];
+    fields.forEach(({text,size,spacing},i) => {
+      const value = inputs[i].value;
+      const hidden = current.hidden && i !== 0;
+      text.textContent = value;
+      text.setAttribute('font-size',size);
+      text.setAttribute('letter-spacing',spacing);
+      if (hidden) text.setAttribute('visibility','hidden');
+      else text.removeAttribute('visibility');
+      inputs[i].removeAttribute('aria-invalid');
+      if (!ready || hidden || !value) return;
+      const length = Math.max(text.getComputedTextLength(),text.getBBox().width);
+      const scale = Math.min(1, current.widths[i] / Math.max(length,1));
+      if (scale < 1) {
+        text.setAttribute('font-size',(size*scale).toFixed(3));
+        text.setAttribute('letter-spacing',(spacing*scale).toFixed(3));
+        if (scale < .66) {
+          inputs[i].setAttribute('aria-invalid','true');
+          oversized.push(labels[i]);
+        } else fitted.push(labels[i]);
+      }
+    });
+    current.values = inputs.map(input => input.value);
+    invalid = oversized.length > 0;
+    el('hint').classList.toggle('warn',invalid);
+    el('hint').textContent = invalid ? 'Shorten '+oversized.join(' and ')+' to keep the text readable before saving.'
+      : current.hidden ? 'The headline will be left out of both downloads.'
+      : fitted.length ? fitted.join(' and ')+' scaled down to fit the poster.'
+      : 'Click the poster text to edit it. Changes stay in this tab.';
+    el('poster').setAttribute('aria-label',current.name+' poster. '+current.values.slice(0,current.hidden ? 1 : 3).join(' '));
+    el('toggle').setAttribute('aria-pressed',String(current.hidden));
+    el('toggle').querySelector('span').textContent = current.hidden ? 'Show headline' : 'Hide headline';
+    buttons();
+  }
+
+  function select(key) {
+    current = designs[key];
+    document.body.dataset.art = key;
+    el('category').textContent = current.category;
+    el('name').textContent = current.name;
+    el('original').textContent = current.brief;
+    choices.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.choice === key)));
+    // Only the two supplied SVG masters are parsed. User input always enters as text.
+    const source = new DOMParser().parseFromString(window.PTM_ART[key],'image/svg+xml');
+    if (source.documentElement.localName !== 'svg') throw new Error('Invalid poster');
+    svg = document.importNode(source.documentElement,true);
+    const nodes = svg.querySelectorAll('text');
+    fields = current.order.map((n,i) => {
+      const text = nodes[n];
+      text.dataset.edit = i;
+      return {text,size:text.getAttribute('font-size'),spacing:text.getAttribute('letter-spacing')};
+    });
+    current.original = fields.map(field => field.text.textContent);
+    current.hidden ??= false;
+    inputs.forEach((input,i) => input.value = (current.values || current.original)[i]);
+    el('poster').replaceChildren(svg);
+    el('error').textContent = '';
+    refresh();
+  }
+
+  function snapshot() {
+    const copy = svg.cloneNode(true);
+    copy.querySelectorAll('[data-edit]').forEach(text => {
+      if (text.hasAttribute('visibility')) text.remove();
+      else text.removeAttribute('data-edit');
+    });
+    const embedded = document.createElementNS(copy.namespaceURI,'style');
+    embedded.textContent = current.fonts.map(n => fontCSS[n]).join('\n');
+    copy.insertBefore(embedded,copy.firstChild);
+    return new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml;charset=utf-8'});
+  }
+
+  async function rasterize(blob) {
+    const url = URL.createObjectURL(blob);
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = 1350;
+      canvas.getContext('2d').drawImage(img,0,0,1080,1350);
+      return await new Promise((resolve,reject) =>
+        canvas.toBlob(data => data ? resolve(data) : reject(new Error('PNG unavailable')),'image/png'));
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  async function save(format) {
+    if (!ready || invalid || exporting) return;
+    exporting = true;
+    buttons();
+    el('error').textContent = '';
+    const filename = current.name+(current.hidden ? '-no-headline' : '')+'.'+format;
+    try {
+      const vector = snapshot();
+      const file = format === 'svg' ? vector : await rasterize(vector);
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(file);
+      link.download = filename;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(link.href),30000);
+    } catch (error) {
+      el('error').textContent = 'Could not create the '+format.toUpperCase()+'. Try opening this folder in a current desktop browser.';
+      console.error(error);
+    } finally {
+      exporting = false;
+      buttons();
+    }
+  }
+
+  async function start() {
+    select('dusk');
+    choices.forEach(button => button.addEventListener('click',() => select(button.dataset.choice)));
+    el('poster').addEventListener('click',event => {
+      const index = event.target.getAttribute('data-edit');
+      if (index !== null) { inputs[index].focus(); inputs[index].select(); }
+    });
+    inputs.forEach((input,i) => input.addEventListener('input',() => {
+      if (i !== 0) current.hidden = false;
+      refresh();
+    }));
+    el('toggle').addEventListener('click',() => { current.hidden = !current.hidden; refresh(); });
+    el('reset').addEventListener('click',() => {
+      inputs.forEach((input,i) => input.value = current.original[i]);
+      current.hidden = false;
+      refresh();
+    });
+    ['png','svg'].forEach(type => el(type).addEventListener('click',() => save(type)));
+    await Promise.all(faces.map(([name,weight,style]) => document.fonts.load(style+' '+weight+' 24px "'+name+'"')));
+    await document.fonts.ready;
+    if (faces.some(face => !window.PTM_FONTS?.[face[3]])) throw new Error('Missing embedded fonts');
+    ready = true;
+    refresh();
+  }
+  start().catch(error => {
+    el('error').textContent = 'Artwork or fonts unavailable. Unzip the entire project and keep artwork.js beside index.html.';
+    console.error(error);
+  });
+})();
+</script>
+</body>
+</html>
