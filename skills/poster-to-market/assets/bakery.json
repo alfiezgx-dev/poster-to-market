@@ -1,0 +1,24 @@
+{
+  "master": "fictional-p1-v3",
+  "market": "UK",
+  "audience": "People who cycle to local shops",
+  "source_zh": "LOOPWICK P1 城市电助力车。买面包，骑车去。前置车筐，刚出炉的面包放前面，双手留给车把。预约试骑。",
+  "facts": [
+    {"id":"brand","source":"LOOPWICK","allowed":[],"required":["LOOPWICK"]},
+    {"id":"model","source":"P1 城市电助力车","allowed":["P1"],"required":["P1"]},
+    {"id":"trip","source":"买面包，骑车去","allowed":[],"required":[]},
+    {"id":"basket","source":"前置车筐，刚出炉的面包放前面，双手留给车把","allowed":[],"required":[]},
+    {"id":"trial","source":"预约试骑","allowed":[],"required":[]}
+  ],
+  "ban": ["hands-free", "world-leading", "any load"],
+  "copy": [
+    {"id":"brand","master":"fictional-p1-v3","en":"LOOPWICK","facts":["brand"]},
+    {"id":"model","master":"fictional-p1-v3","en":"P1 CITY E-BIKE","facts":["model"]},
+    {"id":"headline","master":"fictional-p1-v3","en":"The bakery run,","facts":["trip"]},
+    {"id":"accent","master":"fictional-p1-v3","en":"by bike.","facts":["trip"]},
+    {"id":"hook","master":"fictional-p1-v3","en":"Hands full?","facts":["basket"]},
+    {"id":"proof","master":"fictional-p1-v3","en":"Pop it up front.","facts":["basket"]},
+    {"id":"cta","master":"fictional-p1-v3","en":"Book a test ride","facts":["trial"]}
+  ],
+  "art": {"mode":"illustration","product":"@demo","logo":"@demo","score":"@demo"}
+}

@@ -1,0 +1,17 @@
+{
+  "master": "fictional-fleet-draft-v1",
+  "market": "UK",
+  "audience": "Fleet operators planning routes",
+  "source_zh": "车队路线规划。双电池测试条件下，最高续航 80 公里。挂钩总载荷上限 3 公斤。",
+  "facts": [
+    {"id":"route","source":"车队路线规划","allowed":[],"required":[]},
+    {"id":"range","source":"双电池测试条件下，最高续航 80 公里","allowed":["Up to 80 km"],"required":["Up to 80 km","in testing","with two batteries"]},
+    {"id":"hooks","source":"挂钩总载荷上限 3 公斤","allowed":["3 kg"],"required":["Maximum combined load across all hooks","3 kg"]}
+  ],
+  "ban": ["per hook","each hook","guaranteed range"],
+  "copy": [
+    {"id":"headline","master":"fictional-fleet-draft-v1","en":"Planning your fleet’s routes?","facts":["route"]},
+    {"id":"range","master":"fictional-fleet-draft-v1","en":"Up to 80 km in testing with two batteries.","facts":["range"]},
+    {"id":"hooks","master":"fictional-fleet-draft-v1","en":"Maximum combined load across all hooks is 3 kg.","facts":["hooks"]}
+  ]
+}

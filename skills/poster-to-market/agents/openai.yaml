@@ -1,0 +1,4 @@
+interface:
+  display_name: "Poster to Market"
+  short_description: "Localise Chinese product posters and animate the proof"
+  default_prompt: "Use $poster-to-market to turn this Chinese product poster into a UK English campaign and a short motion poster while keeping the product and brand intact."
